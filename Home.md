@@ -1,5 +1,8 @@
 Welcome to the hotel-dash wiki!
 
+# Introduction
+Hotel Dash is a data visualization web app powered by Plotly DASH. The app aims to visualize hotel business performance that currently supports the Bangkok city area. The performance is determined based on the hotel's price range, review score, and review count. The main idea that justifies future business performance is the basic demand and supply. In general, hotels compete with each other mostly within a certain price range and the local area. There is no fixed price range, but the tiers usually include luxury & Upper Upscale, Upscale & Upper Mid, Midscale & Economy. However, the price range for each of these is highly dependent on the region. Therefore, we integrate an unsupervised clustering algorithm to identify hotel hubs in the city. Our hypothesis is that hotels behave differently in each hub. The demand for luxury, middle, and economy tiers is expected to be different. Thus, generating a hotel competitiveness score that corresponds to the business performance relative to its neighboring competitor is our main goal. Our hotel, data is collected from Expedia [website](https://www.expedia.com/). To retrieve the information faster and easier, I decided to use [Apify](https://apify.com/) to automatically perform web scraping tasks.
+
 ```bash
 ├── Dockerfile
 ├── README.md
