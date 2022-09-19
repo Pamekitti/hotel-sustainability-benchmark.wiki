@@ -31,8 +31,8 @@ Hotel Dash contains three main steps
 2. Developing Dash
 3. Deployment
 
-# Machine Learning Algorithms
-The app currently supports four unsupervised algorithms to perform geospatial clustering that identifies hotel competitive hubs.
+# 1. Machine Learning Algorithms
+The app currently supports four unsupervised algorithms, KMeans, DBSCAN, AgglomerativeClustering, and DBSCAN, to perform geospatial clustering that identifies hotel competitive hubs. Using object-oriented programming, models are stored in `clustering_models.py` and `dbscan.py`. They contain functions that use class inputs as configs to train and evaluate models in `train_clustering.py`. All models are evaluated and scored using Silhouette Plots, while KMeans can identify the optimal number of clusters using the elbow method.
 
 # 2. Web App Development
 We use the DASH framework to simplify web development allowing us to quickly build an interactive data visualization web app. Dash wraps HTML, CSS, and JavaScript in pure Python. By using the Python Dash HTML Components module, you may create your layout without writing HTML or using an HTML templating engine. Python files that are associated with this part are `main.py` and `style.css`.
