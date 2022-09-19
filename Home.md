@@ -26,7 +26,26 @@ Hotel Dash is a data visualization web app powered by Plotly DASH. The app aims 
 ├── train_clustering.py # use to train clustering algorithms
 └── train_regressor.py # fill missing value with XGBoost regressor
 ```
+Hotel Dash contains three main steps
+1. Machine Learning Algorithms
+2. Developing Dash
+3. Deployment
 
+# Machine Learning Algorithms
+The app currently supports four unsupervised algorithms to perform geospatial clustering that identifies hotel competitive hubs.
+
+# 2. Web App Development
+We use the DASH framework to simplify web development allowing us to quickly build an interactive data visualization web app. Dash wraps HTML, CSS, and JavaScript in pure Python. By using the Python Dash HTML Components module, you may create your layout without writing HTML or using an HTML templating engine. Python files that are associated with this part are `main.py` and `style.css`.
+
+There are three main pillars in developing Dash.
+## A. Web Components (Layout)
+One can either use HTML or Dash Bootstrap Components to construct the app layout. Dash allows HTML to be written in python. In this project, HTML components are decorated with `style.css`. Furthermore, the Dash Core Component possesses components, like dropdowns, checklists, and sliders which add interactiveness to the app. Personally, I referred to this [Medium](https://towardsdatascience.com/dash101-part-1-introduction-to-dash-layout-810ec449ad43) for my first time developing Dash. I recommend you follow through with the tutorial because this gave me a huge head start.
+
+## B. Graphs and Infographics
+Now, with the page structure created. We must add content where we add a LOT of graphs listed in `graphs.py`. Plotly provides many kinds of graphs that help Dash look astonishing. I use [Plotly Mapbox](https://plotly.com/python/mapbox-layers/) to visualize hotel locations and clustered hubs interactively.
+
+## C. Callbacks
+@app.callback allows the app to accept inputs from Dash Core Component and generate responses or feedback that alter the way we present data. This is the way we create interactiveness can we can design how it works the way we want in the callback function. For example, it can be picking data to display in the dropdown. And once the user clicks, the graphs change to show that data. Here in the app, I added two sets of callbacks. One is the two sliders that filter the price and review score of hotels to display. Another set of callbacks input algorithm configurations. The dropdown let users pick what clustering algorithm to be used to cluster hotels, while the switch can trigger the data to fill missing price value with the regressor. However, the output does not go off constantly after the choices were picked but the values are instead stored as `STATE`. The input will affect the visual once the buttons were clicked which is the OUTPUT that applies stored STATE.
 
 # 3. Deployment
 In this case, we decided to use Microsoft Azure's container instance services to host our custom-made docker container and let the app runs on it. Keep in mind that we must set the host address to `0.0.0.0` and set the port to `os.environ['APP_PORT']`. The host address allows other computers to access the app, while we will set the port to default (80) in Azure. To begin with, we must construct a Dockerfile by simply renaming an empty file 'Dockerfile' and Pycharm will automatically detect the file type. Then, I use `pipreqs` in the terminal to generate the requirements.txt. This is how I wrote my [Dockerfile](https://github.com/Pamekitti/hotel-dash/blob/main/Dockerfile), but one can customize it any way they want. A Dockerfile is a text document that contains all the commands a user could call on the command line to assemble an image. Using docker build users can create an automated build that executes several command-line instructions in succession. Now, we must build an image from this Dockerfile and put it on Azure so that we can create a container to host our app. But first, let's build an image using this command for macOS Apple silicon chip `docker buildx build --platform=linux/amd64 -t account-name/image-name:latest .`. Do not forget to add a '.' at the end with a spacebar. Next, we have to push this image to a hub which I chose the [Docker Hub](https://hub.docker.com/). I push the image using this command `docker push account-name/image-name:latest`. Now, we are ready to create a container instance in Azure. Simply navigate through the search bar, and you will find the container instance. On the page, fill info as follows.
